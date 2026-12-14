@@ -1,0 +1,28 @@
+# Credenciais e variáveis de ambiente (NUNCA versionar)
+.env
+**/.env
+*.env
+!.env.example
+!**/.env.example
+
+# Ambiente virtual Python
+.lab-dio/
+.venv/
+venv/
+env/
+
+# Dados locais do Google ADK
+.adk/
+**/.adk/
+
+# Cache e arquivos temporários do Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Configurações locais de IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
