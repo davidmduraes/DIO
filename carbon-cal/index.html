@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calcule e compare as emissões de CO₂ da sua viagem.">
+  <title>Calculadora de Emissão CO₂</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__content">
+      <h1 class="header__title">🍃Calculadora de Emissão CO₂</h1>
+      <p class="header__subtitle">Descubra o impacto ambiental da sua viagem e compare as emissões por meio de transporte.</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <form class="calculator-form" id="calculator-form">
+      <div class="calculator-form__field">
+        <label class="calculator-form__label" for="origin">Origem</label>
+        <input class="calculator-form__input" id="origin" name="origin" type="text" list="cities-list" autocomplete="off" required>
+      </div>
+
+      <div class="calculator-form__field">
+        <label class="calculator-form__label" for="destination">Destino</label>
+        <input class="calculator-form__input" id="destination" name="destination" type="text" list="cities-list" autocomplete="off" required>
+        <datalist id="cities-list"></datalist>
+      </div>
+
+      <div class="calculator-form__field">
+        <label class="calculator-form__label" for="distance">Distância (km)</label>
+        <input class="calculator-form__input" id="distance" name="distance" type="number" min="0.1" step="any" required readonly>
+        <small class="calculator-form__help" id="distance-help">A distância será preenchida automaticamente</small>
+      </div>
+
+      <div class="calculator-form__field calculator-form__field--checkbox">
+        <input class="calculator-form__checkbox" id="manual-distance" name="manual-distance" type="checkbox">
+        <label class="calculator-form__label" for="manual-distance">inserir distância manualmente</label>
+      </div>
+
+      <fieldset class="calculator-form__transport">
+        <legend class="calculator-form__legend">Meio de transporte</legend>
+        <div class="transport-grid">
+          <label class="transport-option" for="transport-bicycle">
+            <input class="transport-option__input" id="transport-bicycle" type="radio" name="transport" value="bicycle">
+            <span class="transport-option__content"><span class="transport-option__icon" aria-hidden="true">🚲</span> Bicicleta</span>
+          </label>
+          <label class="transport-option" for="transport-car">
+            <input class="transport-option__input" id="transport-car" type="radio" name="transport" value="car" checked>
+            <span class="transport-option__content"><span class="transport-option__icon" aria-hidden="true">🚗</span> Carro</span>
+          </label>
+          <label class="transport-option" for="transport-bus">
+            <input class="transport-option__input" id="transport-bus" type="radio" name="transport" value="bus">
+            <span class="transport-option__content"><span class="transport-option__icon" aria-hidden="true">🚌</span> Ônibus</span>
+          </label>
+          <label class="transport-option" for="transport-truck">
+            <input class="transport-option__input" id="transport-truck" type="radio" name="transport" value="truck">
+            <span class="transport-option__content"><span class="transport-option__icon" aria-hidden="true">🚚</span> Caminhão</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button class="calculator-form__submit" type="submit" aria-busy="false">
+        <span class="calculator-form__submit-spinner spinner hidden" aria-hidden="true"></span>
+        <span class="calculator-form__submit-label">Calcular Emissão</span>
+      </button>
+      <p class="calculator-form__error hidden" id="calculator-error" role="alert"></p>
+    </form>
+
+    <section class="results hidden" id="results" aria-labelledby="results-title" aria-live="polite">
+      <h2 class="results__title" id="results-title">Resultados da Emissão</h2>
+      <div class="results__content" id="results-content"></div>
+    </section>
+
+    <section class="comparison hidden" id="comparison" aria-labelledby="comparison-title" aria-live="polite">
+      <h2 class="comparison__title" id="comparison-title">Comparação entre Meios de Transporte</h2>
+      <div class="comparison__content" id="comparison-content"></div>
+    </section>
+
+    <section class="carbon-credits hidden" id="carbon-credits" aria-labelledby="carbon-credits-title" aria-live="polite">
+      <h2 class="carbon-credits__title" id="carbon-credits-title">Créditos de Carbono</h2>
+      <div class="carbon-credits__content" id="carbon-credits-content"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__credits">Desenvolvido com 💚 para a DIO | Projeto GitHub Copilot do Pablo</p>
+  </footer>
+
+  <script src="js/routes-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

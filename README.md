@@ -21,8 +21,11 @@ Aqui registro minha evolução em desenvolvimento de software, compartilho o que
 | Material | Descrição |
 | --- | --- |
 | [Planejador de carreiras](<https://github.com/davidmduraes/DIO/blob/main/AGENT%202%20-%20Planejador%20de%20Carreiras.md>) | Atividade com mapa de habilidades, plano de estudos, projeto de portfólio e preparação para entrevistas. |
+| [Calculadora de emissões de CO₂](./carbon-cal/) | Aplicação web para estimar e comparar as emissões de diferentes meios de transporte. |
 
 Novas atividades, desafios e projetos serão adicionados aqui conforme eu avançar nos cursos e formações.
+
+A calculadora será publicada pelo GitHub Pages após a integração das alterações na branch `main`.
 
 ## Tecnologias em estudo
 
